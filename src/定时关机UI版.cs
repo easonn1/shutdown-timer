@@ -10,6 +10,95 @@ using System.Windows.Forms;
 
 namespace ShutdownTimerUi
 {
+    // 中英文文案表：所有界面文字集中在这里，切换语言时整体刷新
+    internal static class Strings
+    {
+        public static bool IsEnglish;
+
+        private static string T(string zh, string en)
+        {
+            return IsEnglish ? en : zh;
+        }
+
+        public static string AppTitle { get { return T("定时关机", "Shutdown Timer"); } }
+        public static string CleanTitle { get { return T("定时关机（纯净版）", "Shutdown Timer (Clean)"); } }
+        public static string Subtitle { get { return T("设定多久之后自动关机，到点由系统执行", "Set how long until auto shutdown"); } }
+        public static string CleanTip { get { return T("设置多少分钟之后自动关机，到点由系统执行。", "Set how many minutes until auto shutdown."); } }
+
+        public static string Hours { get { return T("小时", "Hours"); } }
+        public static string Minutes { get { return T("分钟", "Minutes"); } }
+        public static string Quick { get { return T("快捷", "Quick"); } }
+        public static string CountdownLabel { get { return T("关机倒计时", "Countdown"); } }
+        public static string MinutesLater { get { return T("分钟后关机", "min later"); } }
+
+        public static string ForceClose { get { return T("强制关闭未保存的程序（勾选后到点不提示保存）", "Force close unsaved apps (no save prompt)"); } }
+
+        public static string Start { get { return T("开始定时关机", "Start Timer"); } }
+        public static string Cancel { get { return T("取消定时", "Cancel Timer"); } }
+
+        public static string ThemeToLight { get { return T("浅色", "Light"); } }
+        public static string ThemeToDark { get { return T("深色", "Dark"); } }
+        public static string LangButton { get { return T("EN", "中文"); } }
+
+        public static string MenuShow { get { return T("显示主窗口", "Show Window"); } }
+        public static string MenuCancel { get { return T("取消定时关机", "Cancel Timer"); } }
+        public static string MenuTheme { get { return T("切换深色/浅色", "Toggle Dark/Light"); } }
+        public static string MenuLang { get { return T("切换中文/English", "Switch 中文/English"); } }
+        public static string MenuExit { get { return T("退出", "Exit"); } }
+
+        public static string StatusIdle { get { return T("当前没有定时关机计划。", "No shutdown timer is active."); } }
+        public static string StatusRunningForce { get { return T("强制关闭程序", "force close apps"); } }
+        public static string StatusRunningGraceful { get { return T("允许程序先保存", "apps may save first"); } }
+        public static string StatusRunning { get { return T("定时进行中（{0}）", "Timer running ({0})"); } }
+        public static string StatusExpired { get { return T("倒计时已结束。若电脑没有关机，说明计划被其它程序取消。", "Countdown ended. If the PC did not shut down, the plan was cancelled by another app."); } }
+
+        public static string TargetAt { get { return T("预计 {0} 关机", "Shutdown at {0}"); } }
+        public static string Remaining { get { return T("剩余 {0:00}:{1:00}:{2:00}", "Left {0:00}:{1:00}:{2:00}"); } }
+        public static string SetSuccess { get { return T("已设置：{0} 自动关机（{1}）", "Set: shutdown at {0} ({1})"); } }
+        public static string BalloonSet { get { return T("已设置 {0} 后自动关机（{1}）。", "Shutdown scheduled in {0} ({1})."); } }
+
+        public static string DurationHourMinute { get { return T("{0} 小时 {1} 分钟", "{0} h {1} min"); } }
+        public static string DurationHour { get { return T("{0} 小时", "{0} h"); } }
+        public static string DurationMinute { get { return T("{0} 分钟", "{0} min"); } }
+
+        public static string MsgMinMinutes { get { return T("请至少设置 1 分钟。", "Please set at least 1 minute."); } }
+        public static string MsgTooLong { get { return T("时间过长，最多支持 {0} 分钟。", "Too long. Maximum is {0} minutes."); } }
+        public static string MsgScheduleFailed { get { return T("设置定时关机失败。", "Failed to schedule shutdown."); } }
+        public static string MsgScheduleFailedDetail { get { return T("shutdown.exe 调用失败", "shutdown.exe call failed"); } }
+        public static string MsgCancelled { get { return T("已取消定时关机。", "Shutdown timer cancelled."); } }
+        public static string MsgNothingToCancel { get { return T("没有可取消的定时关机计划。", "There is no shutdown timer to cancel."); } }
+
+        public static string MsgCloseRunning { get { return T("定时关机计划仍在进行（{0} 关机）。\n\n是：取消计划并退出\n否：保留计划，最小化到托盘\n取消：返回", "The shutdown timer is still running (shutdown at {0}).\n\nYes: cancel and exit\nNo: keep it and minimize to tray\nCancel: go back"); } }
+
+        public static string MsgUsage { get { return T(
+            "用法：定时关机.exe [分钟数]\n      定时关机.exe --clean [分钟数]   （无 UI 纯净版）\n\n例如：定时关机.exe 30        30 分钟后关机（UI 版）\n      定时关机.exe --clean 30  30 分钟后关机（纯净版）",
+            "Usage: ShutdownTimer.exe [minutes]\n       ShutdownTimer.exe --clean [minutes]   (clean UI)\n\ne.g. ShutdownTimer.exe 30        shut down in 30 min (UI)\n     ShutdownTimer.exe --clean 30  shut down in 30 min (clean)"); } }
+
+        public static string MsgCleanUsage { get { return T(
+            "用法：定时关机纯净版.exe [分钟数]\n\n例如：定时关机纯净版.exe 30",
+            "Usage: ShutdownTimerClean.exe [minutes]\n\ne.g. ShutdownTimerClean.exe 30"); } }
+
+        public static string[] PresetTexts
+        {
+            get
+            {
+                return IsEnglish
+                    ? new string[] { "15m", "30m", "1h", "2h", "3h", "6h" }
+                    : new string[] { "15分", "30分", "1小时", "2小时", "3小时", "6小时" };
+            }
+        }
+
+        public static string[] CleanPresetTexts
+        {
+            get
+            {
+                return IsEnglish
+                    ? new string[] { "15 min", "30 min", "60 min", "120 min" }
+                    : new string[] { "15 分钟", "30 分钟", "60 分钟", "120 分钟" };
+            }
+        }
+    }
+
     internal static class Program
     {
         [STAThread]
@@ -18,56 +107,59 @@ namespace ShutdownTimerUi
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            string[] cleanArgs = null;
             int quickMinutes = 0;
             bool startLight = false;
+            bool startEnglish = false;
+            bool cleanMode = false;
 
-            if (args != null && args.Length > 0)
+            // 先扫描全部参数：--clean / --light / --en 可任意顺序、可组合
+            if (args != null)
             {
-                string first = args[0].Trim();
-                if (string.Equals(first, "--clean", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(first, "/clean", StringComparison.OrdinalIgnoreCase))
+                bool badArgument = false;
+                foreach (string raw in args)
                 {
-                    cleanArgs = new string[args.Length - 1];
-                    Array.Copy(args, 1, cleanArgs, 0, args.Length - 1);
-                }
-                else if (string.Equals(first, "--light", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(first, "/light", StringComparison.OrdinalIgnoreCase))
-                {
-                    startLight = true;
-                    if (args.Length > 1)
+                    string token = raw == null ? "" : raw.Trim();
+                    if (token.Length == 0) continue;
+
+                    if (string.Equals(token, "--clean", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "/clean", StringComparison.OrdinalIgnoreCase))
+                    {
+                        cleanMode = true;
+                    }
+                    else if (string.Equals(token, "--light", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "/light", StringComparison.OrdinalIgnoreCase))
+                    {
+                        startLight = true;
+                    }
+                    else if (string.Equals(token, "--en", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "/en", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "--english", StringComparison.OrdinalIgnoreCase))
+                    {
+                        startEnglish = true;
+                    }
+                    else
                     {
                         int m;
-                        if (int.TryParse(args[1].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out m)
+                        if (int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out m)
                             && m >= 1 && m <= MainForm.MaxMinutes)
                         {
                             quickMinutes = m;
                         }
+                        else
+                        {
+                            badArgument = true;
+                        }
                     }
                 }
-                else if (int.TryParse(first, NumberStyles.Integer, CultureInfo.InvariantCulture, out quickMinutes)
-                    && quickMinutes >= 1 && quickMinutes <= MainForm.MaxMinutes)
-                {
-                    // 正常带分钟数启动
-                }
-                else
-                {
-                    quickMinutes = -1;
-                }
+                if (badArgument) quickMinutes = -1;
             }
 
-            if (cleanArgs != null)
+            Strings.IsEnglish = startEnglish;
+
+            if (cleanMode)
             {
                 CleanForm clean = new CleanForm();
-                if (cleanArgs.Length > 0)
-                {
-                    int minutes;
-                    if (int.TryParse(cleanArgs[0].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out minutes)
-                        && minutes >= 1 && minutes <= MainForm.MaxMinutes)
-                    {
-                        clean.QuickStartMinutes = minutes;
-                    }
-                }
+                if (quickMinutes > 0) clean.QuickStartMinutes = quickMinutes;
                 Application.Run(clean);
                 return;
             }
@@ -78,11 +170,7 @@ namespace ShutdownTimerUi
             if (quickMinutes == -1)
             {
                 MessageBox.Show(
-                    "用法：定时关机.exe [分钟数]\n"
-                    + "      定时关机.exe --clean [分钟数]   （无 UI 纯净版）\n\n"
-                    + "例如：定时关机.exe 30        30 分钟后关机（UI 版）\n"
-                    + "      定时关机.exe --clean 30  30 分钟后关机（纯净版）",
-                    "定时关机", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Strings.MsgUsage, Strings.AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
@@ -302,6 +390,7 @@ namespace ShutdownTimerUi
         private Label lblTitle;
         private Label lblSub;
         private Button btnTheme;
+        private Button btnLang;
         private Label lblHour;
         private Label lblMinute;
         private NumericUpDown numHour;
@@ -330,7 +419,7 @@ namespace ShutdownTimerUi
             assetDirectory = ResolveAssetDirectory();
             theme = Theme.Dark();
 
-            Text = "定时关机";
+            Text = Strings.AppTitle;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = true;
@@ -389,21 +478,21 @@ namespace ShutdownTimerUi
             Controls.Add(logo);
 
             lblTitle = new Label();
-            lblTitle.Text = "定时关机";
+            lblTitle.Text = Strings.AppTitle;
             lblTitle.Font = new Font("Microsoft YaHei", 17F, FontStyle.Bold, GraphicsUnit.Point);
             lblTitle.Location = new Point(76, 16);
-            lblTitle.Size = new Size(200, 30);
+            lblTitle.Size = new Size(218, 30);
             Controls.Add(lblTitle);
 
             lblSub = new Label();
-            lblSub.Text = "设定多久之后自动关机，到点由系统执行";
+            lblSub.Text = Strings.Subtitle;
             lblSub.Location = new Point(78, 45);
-            lblSub.Size = new Size(280, 20);
+            lblSub.Size = new Size(216, 20);
             Controls.Add(lblSub);
 
             btnTheme = new Button();
-            btnTheme.Text = "浅色";
-            btnTheme.Location = new Point(372, 22);
+            btnTheme.Text = Strings.ThemeToLight;
+            btnTheme.Location = new Point(300, 22);
             btnTheme.Size = new Size(66, 32);
             btnTheme.FlatStyle = FlatStyle.Flat;
             btnTheme.Cursor = Cursors.Hand;
@@ -414,6 +503,19 @@ namespace ShutdownTimerUi
             };
             Controls.Add(btnTheme);
 
+            btnLang = new Button();
+            btnLang.Text = Strings.LangButton;
+            btnLang.Location = new Point(372, 22);
+            btnLang.Size = new Size(66, 32);
+            btnLang.FlatStyle = FlatStyle.Flat;
+            btnLang.Cursor = Cursors.Hand;
+            btnLang.Click += delegate
+            {
+                Strings.IsEnglish = !Strings.IsEnglish;
+                ApplyLanguage();
+            };
+            Controls.Add(btnLang);
+
             // 主卡片：时间设置
             cardMain = new RoundedPanel();
             cardMain.Location = new Point(20, 76);
@@ -421,9 +523,9 @@ namespace ShutdownTimerUi
             Controls.Add(cardMain);
 
             lblHour = new Label();
-            lblHour.Text = "小时";
+            lblHour.Text = Strings.Hours;
             lblHour.Location = new Point(20, 16);
-            lblHour.Size = new Size(40, 20);
+            lblHour.Size = new Size(74, 20);
             cardMain.Controls.Add(lblHour);
 
             numHour = new NumericUpDown();
@@ -437,9 +539,9 @@ namespace ShutdownTimerUi
             cardMain.Controls.Add(numHour);
 
             lblMinute = new Label();
-            lblMinute.Text = "分钟";
+            lblMinute.Text = Strings.Minutes;
             lblMinute.Location = new Point(112, 16);
-            lblMinute.Size = new Size(40, 20);
+            lblMinute.Size = new Size(74, 20);
             cardMain.Controls.Add(lblMinute);
 
             numMinute = new NumericUpDown();
@@ -453,14 +555,14 @@ namespace ShutdownTimerUi
             cardMain.Controls.Add(numMinute);
 
             Label lblQuick = new Label();
-            lblQuick.Text = "快捷";
+            lblQuick.Text = Strings.Quick;
             lblQuick.Location = new Point(204, 16);
-            lblQuick.Size = new Size(40, 20);
+            lblQuick.Size = new Size(62, 20);
             cardMain.Controls.Add(lblQuick);
 
             presets = new Button[6];
             int[] presetMinutes = new int[] { 15, 30, 60, 120, 180, 360 };
-            string[] presetTexts = new string[] { "15分", "30分", "1小时", "2小时", "3小时", "6小时" };
+            string[] presetTexts = Strings.PresetTexts;
             for (int i = 0; i < presets.Length; i++)
             {
                 Button preset = new Button();
@@ -476,14 +578,14 @@ namespace ShutdownTimerUi
             }
 
             chkForce = new CheckBox();
-            chkForce.Text = "强制关闭未保存的程序（勾选后到点不提示保存）";
+            chkForce.Text = Strings.ForceClose;
             chkForce.Location = new Point(20, 122);
             chkForce.Size = new Size(380, 24);
             chkForce.FlatStyle = FlatStyle.Flat;
             cardMain.Controls.Add(chkForce);
 
             btnStart = new Button();
-            btnStart.Text = "开始定时关机";
+            btnStart.Text = Strings.Start;
             btnStart.Location = new Point(20, 156);
             btnStart.Size = new Size(180, 44);
             btnStart.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point);
@@ -497,7 +599,7 @@ namespace ShutdownTimerUi
             cardMain.Controls.Add(btnStart);
 
             btnCancel = new Button();
-            btnCancel.Text = "取消定时";
+            btnCancel.Text = Strings.Cancel;
             btnCancel.Location = new Point(216, 156);
             btnCancel.Size = new Size(180, 44);
             btnCancel.Font = new Font("Microsoft YaHei", 10F, FontStyle.Regular, GraphicsUnit.Point);
@@ -545,7 +647,7 @@ namespace ShutdownTimerUi
         {
             tray = new NotifyIcon();
             tray.Icon = Icon ?? SystemIcons.Application;
-            tray.Text = "定时关机";
+            tray.Text = Strings.AppTitle;
             tray.Visible = true;
             tray.MouseClick += delegate(object sender, MouseEventArgs e)
             {
@@ -553,22 +655,28 @@ namespace ShutdownTimerUi
             };
 
             ContextMenuStrip menu = new ContextMenuStrip();
-            ToolStripMenuItem menuShow = new ToolStripMenuItem("显示主窗口");
+            ToolStripMenuItem menuShow = new ToolStripMenuItem(Strings.MenuShow);
             menuShow.Click += delegate { ShowWindow(); };
-            menuCancel = new ToolStripMenuItem("取消定时关机");
+            menuCancel = new ToolStripMenuItem(Strings.MenuCancel);
             menuCancel.Click += delegate { CancelSchedule(false); };
-            ToolStripMenuItem menuTheme = new ToolStripMenuItem("切换深色/浅色");
+            ToolStripMenuItem menuTheme = new ToolStripMenuItem(Strings.MenuTheme);
             menuTheme.Click += delegate
             {
                 theme = theme.IsDark ? Theme.Light() : Theme.Dark();
                 ApplyTheme();
             };
-            ToolStripMenuItem menuExit = new ToolStripMenuItem("退出");
+            ToolStripMenuItem menuLang = new ToolStripMenuItem(Strings.MenuLang);
+            menuLang.Click += delegate
+            {
+                Strings.IsEnglish = !Strings.IsEnglish;
+                ApplyLanguage();
+            };
+            ToolStripMenuItem menuExit = new ToolStripMenuItem(Strings.MenuExit);
             menuExit.Click += delegate { Close(); };
 
             menu.Items.AddRange(new ToolStripItem[]
             {
-                menuShow, menuCancel, menuTheme, new ToolStripSeparator(), menuExit
+                menuShow, menuCancel, menuTheme, menuLang, new ToolStripSeparator(), menuExit
             });
             tray.ContextMenuStrip = menu;
         }
@@ -632,12 +740,70 @@ namespace ShutdownTimerUi
             btnTheme.ForeColor = theme.ButtonFore;
             btnTheme.FlatAppearance.BorderColor = theme.Line;
             btnTheme.FlatAppearance.BorderSize = 1;
-            btnTheme.Text = theme.IsDark ? "浅色" : "深色";
+            btnTheme.Text = theme.IsDark ? Strings.ThemeToLight : Strings.ThemeToDark;
+
+            btnLang.BackColor = theme.ButtonBack;
+            btnLang.ForeColor = theme.ButtonFore;
+            btnLang.FlatAppearance.BorderColor = theme.Line;
+            btnLang.FlatAppearance.BorderSize = 1;
+            btnLang.FlatAppearance.MouseOverBackColor = theme.IsDark
+                ? Color.FromArgb(52, 57, 78) : Color.FromArgb(238, 241, 249);
+            btnLang.Text = Strings.LangButton;
 
             lblCountdown.ForeColor = theme.Accent;
             lblTarget.ForeColor = theme.Sub;
 
             LoadLogo();
+            UpdateUi();
+        }
+
+        // 切换语言后刷新全部文案（不重建控件，避免丢失输入与运行状态）
+        private void ApplyLanguage()
+        {
+            Text = Strings.AppTitle;
+            lblTitle.Text = Strings.AppTitle;
+            lblSub.Text = Strings.Subtitle;
+            lblHour.Text = Strings.Hours;
+            lblMinute.Text = Strings.Minutes;
+            chkForce.Text = Strings.ForceClose;
+            btnStart.Text = Strings.Start;
+            btnCancel.Text = Strings.Cancel;
+            btnTheme.Text = theme.IsDark ? Strings.ThemeToLight : Strings.ThemeToDark;
+            btnLang.Text = Strings.LangButton;
+
+            foreach (Control c in cardMain.Controls)
+            {
+                if (c is Label && c != lblHour && c != lblMinute)
+                {
+                    c.Text = Strings.Quick;
+                    c.Size = new Size(62, 20);
+                }
+            }
+
+            string[] presetTexts = Strings.PresetTexts;
+            for (int i = 0; i < presets.Length && i < presetTexts.Length; i++)
+            {
+                presets[i].Text = presetTexts[i];
+            }
+
+            if (tray != null)
+            {
+                tray.Text = Strings.AppTitle;
+                if (tray.ContextMenuStrip != null)
+                {
+                    ToolStripItem[] items = new ToolStripItem[tray.ContextMenuStrip.Items.Count];
+                    tray.ContextMenuStrip.Items.CopyTo(items, 0);
+                    if (items.Length >= 5)
+                    {
+                        items[0].Text = Strings.MenuShow;
+                        items[1].Text = Strings.MenuCancel;
+                        items[2].Text = Strings.MenuTheme;
+                        items[3].Text = Strings.MenuLang;
+                        items[4].Text = Strings.MenuExit;
+                    }
+                }
+            }
+
             UpdateUi();
         }
 
@@ -660,6 +826,7 @@ namespace ShutdownTimerUi
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
+            ApplyLanguage();
             if (StartLight)
             {
                 theme = Theme.Light();
@@ -679,13 +846,13 @@ namespace ShutdownTimerUi
         {
             if (minutes < 1)
             {
-                MessageBox.Show(this, "请至少设置 1 分钟。", "定时关机",
+                MessageBox.Show(this, Strings.MsgMinMinutes, Strings.AppTitle,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
             if (minutes > MaxMinutes)
             {
-                MessageBox.Show(this, "时间过长，最多支持 " + MaxMinutes + " 分钟。", "定时关机",
+                MessageBox.Show(this, string.Format(Strings.MsgTooLong, MaxMinutes), Strings.AppTitle,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
@@ -697,8 +864,8 @@ namespace ShutdownTimerUi
                 scheduled = false;
                 UpdateUi();
                 MessageBox.Show(this,
-                    "设置定时关机失败。\n\n" + (error.Length > 0 ? error : "shutdown.exe 调用失败"),
-                    "定时关机", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Strings.MsgScheduleFailed + "\n\n" + (error.Length > 0 ? error : Strings.MsgScheduleFailedDetail),
+                    Strings.AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -708,8 +875,8 @@ namespace ShutdownTimerUi
             expired = false;
             UpdateUi();
 
-            tray.ShowBalloonTip(4000, "定时关机",
-                string.Format("已设置 {0} 后自动关机（{1}）。", FormatDuration(minutes), targetTime.ToString("HH:mm:ss")),
+            tray.ShowBalloonTip(4000, Strings.AppTitle,
+                string.Format(Strings.BalloonSet, FormatDuration(minutes), targetTime.ToString("HH:mm:ss")),
                 ToolTipIcon.Info);
             return true;
         }
@@ -718,9 +885,9 @@ namespace ShutdownTimerUi
         {
             int h = minutes / 60;
             int m = minutes % 60;
-            if (h > 0 && m > 0) return h + " 小时 " + m + " 分钟";
-            if (h > 0) return h + " 小时";
-            return m + " 分钟";
+            if (h > 0 && m > 0) return string.Format(Strings.DurationHourMinute, h, m);
+            if (h > 0) return string.Format(Strings.DurationHour, h);
+            return string.Format(Strings.DurationMinute, m);
         }
 
         private bool CancelSchedule(bool silent)
@@ -734,8 +901,8 @@ namespace ShutdownTimerUi
             if (!silent)
             {
                 MessageBox.Show(this,
-                    ok ? "已取消定时关机。" : "没有可取消的定时关机计划。",
-                    "定时关机", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ok ? Strings.MsgCancelled : Strings.MsgNothingToCancel,
+                    Strings.AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             return ok;
         }
@@ -759,32 +926,33 @@ namespace ShutdownTimerUi
 
                 lblCountdown.Text = string.Format("{0:00}:{1:00}:{2:00}",
                     (int)left.TotalHours, left.Minutes, left.Seconds);
-                lblTarget.Text = string.Format("预计 {0} 关机", targetTime.ToString("HH:mm:ss"));
-                lblStatus.Text = string.Format("定时进行中（{0}）", forceApplied ? "强制关闭程序" : "允许程序先保存");
+                lblTarget.Text = string.Format(Strings.TargetAt, targetTime.ToString("HH:mm:ss"));
+                lblStatus.Text = string.Format(Strings.StatusRunning,
+                    forceApplied ? Strings.StatusRunningForce : Strings.StatusRunningGraceful);
                 lblStatus.ForeColor = theme.Ok;
                 btnCancel.Enabled = true;
                 menuCancel.Enabled = true;
-                tray.Text = "定时关机 - " + lblCountdown.Text;
+                tray.Text = Strings.AppTitle + " - " + lblCountdown.Text;
             }
             else if (expired)
             {
                 lblCountdown.Text = "00:00:00";
                 lblTarget.Text = "";
-                lblStatus.Text = "倒计时已结束。若电脑没有关机，说明计划被其它程序取消。";
+                lblStatus.Text = Strings.StatusExpired;
                 lblStatus.ForeColor = theme.Warn;
                 btnCancel.Enabled = false;
                 menuCancel.Enabled = false;
-                tray.Text = "定时关机";
+                tray.Text = Strings.AppTitle;
             }
             else
             {
                 lblCountdown.Text = "--:--:--";
                 lblTarget.Text = "";
-                lblStatus.Text = "当前没有定时关机计划。";
+                lblStatus.Text = Strings.StatusIdle;
                 lblStatus.ForeColor = theme.Sub;
                 btnCancel.Enabled = false;
                 menuCancel.Enabled = false;
-                tray.Text = "定时关机";
+                tray.Text = Strings.AppTitle;
             }
         }
 
@@ -801,10 +969,8 @@ namespace ShutdownTimerUi
             if (e.CloseReason == CloseReason.UserClosing && scheduled)
             {
                 DialogResult result = MessageBox.Show(this,
-                    string.Format("定时关机计划仍在进行（{0} 关机）。\n\n"
-                        + "是：取消计划并退出\n否：保留计划，最小化到托盘\n取消：返回",
-                        targetTime.ToString("HH:mm:ss")),
-                    "定时关机", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    string.Format(Strings.MsgCloseRunning, targetTime.ToString("HH:mm:ss")),
+                    Strings.AppTitle, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
                 {
@@ -843,6 +1009,12 @@ namespace ShutdownTimerUi
         private readonly Button btnCancel;
         private readonly Label lblStatus;
         private readonly Label lblCountdown;
+        private readonly Label lblTitle;
+        private readonly Label lblTip;
+        private readonly Label lblUnit;
+        private readonly Label lblMinute;
+        private readonly Button btnLang;
+        private readonly Button[] presets;
         private readonly Timer timer;
         private readonly NotifyIcon tray;
 
@@ -855,7 +1027,7 @@ namespace ShutdownTimerUi
 
         public CleanForm()
         {
-            Text = "定时关机（纯净版）";
+            Text = Strings.CleanTitle;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = true;
@@ -871,22 +1043,22 @@ namespace ShutdownTimerUi
             }
             catch { }
 
-            Label lblTitle = new Label();
-            lblTitle.Text = "定时关机";
+            lblTitle = new Label();
+            lblTitle.Text = Strings.AppTitle;
             lblTitle.Font = new Font("Microsoft YaHei", 16F, FontStyle.Bold, GraphicsUnit.Point);
             lblTitle.Location = new Point(20, 16);
-            lblTitle.Size = new Size(370, 34);
+            lblTitle.Size = new Size(290, 34);
             Controls.Add(lblTitle);
 
-            Label lblTip = new Label();
-            lblTip.Text = "设置多少分钟之后自动关机，到点由系统执行。";
+            lblTip = new Label();
+            lblTip.Text = Strings.CleanTip;
             lblTip.ForeColor = Color.FromArgb(110, 110, 110);
             lblTip.Location = new Point(22, 54);
             lblTip.Size = new Size(370, 20);
             Controls.Add(lblTip);
 
-            Label lblUnit = new Label();
-            lblUnit.Text = "关机倒计时";
+            lblUnit = new Label();
+            lblUnit.Text = Strings.CountdownLabel;
             lblUnit.Location = new Point(22, 92);
             lblUnit.Size = new Size(76, 24);
             Controls.Add(lblUnit);
@@ -900,33 +1072,53 @@ namespace ShutdownTimerUi
             numMinutes.TextAlign = HorizontalAlignment.Center;
             Controls.Add(numMinutes);
 
-            Label lblMinute = new Label();
-            lblMinute.Text = "分钟后关机";
+            lblMinute = new Label();
+            lblMinute.Text = Strings.MinutesLater;
             lblMinute.Location = new Point(202, 92);
             lblMinute.Size = new Size(90, 24);
             Controls.Add(lblMinute);
 
             int[] presets = new int[] { 15, 30, 60, 120 };
+            string[] presetTexts = Strings.CleanPresetTexts;
+            this.presets = new Button[presets.Length];
             for (int i = 0; i < presets.Length; i++)
             {
                 Button preset = new Button();
-                preset.Text = presets[i] + " 分钟";
+                preset.Text = presetTexts[i];
                 preset.Location = new Point(20 + i * 93, 128);
                 preset.Size = new Size(85, 32);
                 preset.FlatStyle = FlatStyle.System;
                 int minutes = presets[i];
                 preset.Click += delegate { StartSchedule(minutes, chkForce.Checked); };
+                this.presets[i] = preset;
                 Controls.Add(preset);
             }
 
+            btnLang = new Button();
+            btnLang.Text = Strings.LangButton;
+            btnLang.Location = new Point(322, 18);
+            btnLang.Size = new Size(68, 30);
+            btnLang.FlatStyle = FlatStyle.Flat;
+            btnLang.FlatAppearance.BorderColor = Color.FromArgb(200, 204, 214);
+            btnLang.FlatAppearance.BorderSize = 1;
+            btnLang.BackColor = Color.White;
+            btnLang.ForeColor = Color.FromArgb(55, 60, 75);
+            btnLang.Cursor = Cursors.Hand;
+            btnLang.Click += delegate
+            {
+                Strings.IsEnglish = !Strings.IsEnglish;
+                ApplyLanguage();
+            };
+            Controls.Add(btnLang);
+
             chkForce = new CheckBox();
-            chkForce.Text = "强制关闭未保存的程序（勾选后不会提示保存）";
+            chkForce.Text = Strings.ForceClose;
             chkForce.Location = new Point(20, 172);
             chkForce.Size = new Size(370, 24);
             Controls.Add(chkForce);
 
             btnStart = new Button();
-            btnStart.Text = "开始定时关机";
+            btnStart.Text = Strings.Start;
             btnStart.Location = new Point(20, 206);
             btnStart.Size = new Size(178, 44);
             btnStart.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point);
@@ -938,7 +1130,7 @@ namespace ShutdownTimerUi
             Controls.Add(btnStart);
 
             btnCancel = new Button();
-            btnCancel.Text = "取消定时";
+            btnCancel.Text = Strings.Cancel;
             btnCancel.Location = new Point(212, 206);
             btnCancel.Size = new Size(178, 44);
             btnCancel.FlatStyle = FlatStyle.System;
@@ -973,7 +1165,7 @@ namespace ShutdownTimerUi
 
             tray = new NotifyIcon();
             tray.Icon = Icon ?? SystemIcons.Application;
-            tray.Text = "定时关机（纯净版）";
+            tray.Text = Strings.CleanTitle;
             tray.Visible = true;
             tray.MouseClick += delegate(object sender, MouseEventArgs e)
             {
@@ -987,7 +1179,7 @@ namespace ShutdownTimerUi
             };
 
             ContextMenuStrip menu = new ContextMenuStrip();
-            ToolStripMenuItem menuShow = new ToolStripMenuItem("显示主窗口");
+            ToolStripMenuItem menuShow = new ToolStripMenuItem(Strings.MenuShow);
             menuShow.Click += delegate
             {
                 ShowInTaskbar = true;
@@ -995,22 +1187,68 @@ namespace ShutdownTimerUi
                 WindowState = FormWindowState.Normal;
                 Activate();
             };
-            ToolStripMenuItem menuCancelItem = new ToolStripMenuItem("取消定时关机");
+            ToolStripMenuItem menuCancelItem = new ToolStripMenuItem(Strings.MenuCancel);
             menuCancelItem.Click += delegate { CancelSchedule(false); };
-            ToolStripMenuItem menuExit = new ToolStripMenuItem("退出");
+            ToolStripMenuItem menuLang = new ToolStripMenuItem(Strings.MenuLang);
+            menuLang.Click += delegate
+            {
+                Strings.IsEnglish = !Strings.IsEnglish;
+                ApplyLanguage();
+            };
+            ToolStripMenuItem menuExit = new ToolStripMenuItem(Strings.MenuExit);
             menuExit.Click += delegate { Close(); };
             menu.Items.AddRange(new ToolStripItem[]
             {
-                menuShow, menuCancelItem, new ToolStripSeparator(), menuExit
+                menuShow, menuCancelItem, menuLang, new ToolStripSeparator(), menuExit
             });
             tray.ContextMenuStrip = menu;
 
             UpdateUi();
         }
 
+        private void ApplyLanguage()
+        {
+            Text = Strings.CleanTitle;
+            lblTitle.Text = Strings.AppTitle;
+            lblTip.Text = Strings.CleanTip;
+            lblUnit.Text = Strings.CountdownLabel;
+            lblMinute.Text = Strings.MinutesLater;
+            chkForce.Text = Strings.ForceClose;
+            btnStart.Text = Strings.Start;
+            btnCancel.Text = Strings.Cancel;
+            btnLang.Text = Strings.LangButton;
+
+            string[] presetTexts = Strings.CleanPresetTexts;
+            for (int i = 0; i < presets.Length && i < presetTexts.Length; i++)
+            {
+                presets[i].Text = presetTexts[i];
+            }
+
+            if (tray != null)
+            {
+                tray.Text = Strings.CleanTitle;
+                if (tray.ContextMenuStrip != null)
+                {
+                    ToolStripItem[] items = new ToolStripItem[tray.ContextMenuStrip.Items.Count];
+                    tray.ContextMenuStrip.Items.CopyTo(items, 0);
+                    if (items.Length >= 4)
+                    {
+                        items[0].Text = Strings.MenuShow;
+                        items[1].Text = Strings.MenuCancel;
+                        items[2].Text = Strings.MenuLang;
+                        items[3].Text = Strings.MenuExit;
+                    }
+                }
+            }
+
+            UpdateUi();
+        }
+
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
+            ApplyLanguage();
             UpdateUi();
             timer.Start();
 
@@ -1030,8 +1268,8 @@ namespace ShutdownTimerUi
                 scheduled = false;
                 UpdateUi();
                 MessageBox.Show(this,
-                    "设置定时关机失败。\n\n" + (error.Length > 0 ? error : "shutdown.exe 调用失败"),
-                    "定时关机", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Strings.MsgScheduleFailed + "\n\n" + (error.Length > 0 ? error : Strings.MsgScheduleFailedDetail),
+                    Strings.AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -1041,8 +1279,8 @@ namespace ShutdownTimerUi
             expired = false;
             UpdateUi();
 
-            tray.ShowBalloonTip(4000, "定时关机",
-                string.Format("已设置 {0} 分钟后自动关机（{1}）。", minutes, targetTime.ToString("HH:mm:ss")),
+            tray.ShowBalloonTip(4000, Strings.AppTitle,
+                string.Format(Strings.BalloonSet, string.Format(Strings.DurationMinute, minutes), targetTime.ToString("HH:mm:ss")),
                 ToolTipIcon.Info);
             return true;
         }
@@ -1058,8 +1296,8 @@ namespace ShutdownTimerUi
             if (!silent)
             {
                 MessageBox.Show(this,
-                    ok ? "已取消定时关机。" : "没有可取消的定时关机计划。",
-                    "定时关机", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ok ? Strings.MsgCancelled : Strings.MsgNothingToCancel,
+                    Strings.AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             return ok;
         }
@@ -1071,27 +1309,27 @@ namespace ShutdownTimerUi
                 TimeSpan left = targetTime - DateTime.Now;
                 if (left < TimeSpan.Zero) left = TimeSpan.Zero;
 
-                lblCountdown.Text = string.Format("剩余 {0:00}:{1:00}:{2:00}",
+                lblCountdown.Text = string.Format(Strings.Remaining,
                     (int)left.TotalHours, left.Minutes, left.Seconds);
-                lblStatus.Text = string.Format("已设置：{0} 自动关机（{1}）",
+                lblStatus.Text = string.Format(Strings.SetSuccess,
                     targetTime.ToString("HH:mm:ss"),
-                    forceApplied ? "强制关闭程序" : "允许程序先保存");
+                    forceApplied ? Strings.StatusRunningForce : Strings.StatusRunningGraceful);
                 lblStatus.ForeColor = Color.FromArgb(0, 120, 60);
-                tray.Text = "定时关机 - " + lblCountdown.Text;
+                tray.Text = Strings.AppTitle + " - " + lblCountdown.Text;
             }
             else if (expired)
             {
-                lblCountdown.Text = "剩余 00:00:00";
-                lblStatus.Text = "倒计时已结束。若电脑没有关机，说明计划被其它程序取消。";
+                lblCountdown.Text = string.Format(Strings.Remaining, 0, 0, 0);
+                lblStatus.Text = Strings.StatusExpired;
                 lblStatus.ForeColor = Color.FromArgb(200, 120, 0);
-                tray.Text = "定时关机";
+                tray.Text = Strings.AppTitle;
             }
             else
             {
                 lblCountdown.Text = "";
-                lblStatus.Text = "当前没有定时关机计划。";
+                lblStatus.Text = Strings.StatusIdle;
                 lblStatus.ForeColor = Color.FromArgb(110, 110, 110);
-                tray.Text = "定时关机";
+                tray.Text = Strings.AppTitle;
             }
         }
 
@@ -1100,10 +1338,8 @@ namespace ShutdownTimerUi
             if (e.CloseReason == CloseReason.UserClosing && scheduled)
             {
                 DialogResult result = MessageBox.Show(this,
-                    string.Format("定时关机计划仍在进行（{0} 关机）。\n\n"
-                        + "是：取消计划并退出\n否：保留计划，最小化到托盘\n取消：返回",
-                        targetTime.ToString("HH:mm:ss")),
-                    "定时关机", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    string.Format(Strings.MsgCloseRunning, targetTime.ToString("HH:mm:ss")),
+                    Strings.AppTitle, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
                 {

@@ -13,21 +13,51 @@ namespace ShutdownTimerClean
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            CleanForm form = new CleanForm();
-            if (args != null && args.Length > 0)
+            int quickMinutes = 0;
+            bool startEnglish = false;
+            bool badArgument = false;
+
+            if (args != null)
             {
-                int minutes;
-                if (int.TryParse(args[0].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out minutes)
-                    && minutes >= 1 && minutes <= MainForm.MaxMinutes)
+                foreach (string raw in args)
                 {
-                    form.QuickStartMinutes = minutes;
+                    string token = raw == null ? "" : raw.Trim();
+                    if (token.Length == 0) continue;
+
+                    if (string.Equals(token, "--en", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "/en", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "--english", StringComparison.OrdinalIgnoreCase))
+                    {
+                        startEnglish = true;
+                    }
+                    else
+                    {
+                        int m;
+                        if (int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out m)
+                            && m >= 1 && m <= MainForm.MaxMinutes)
+                        {
+                            quickMinutes = m;
+                        }
+                        else
+                        {
+                            badArgument = true;
+                        }
+                    }
                 }
-                else
-                {
-                    MessageBox.Show(
-                        "用法：定时关机纯净版.exe [分钟数]\n\n例如：定时关机纯净版.exe 30",
-                        "定时关机（纯净版）", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+            }
+            if (badArgument) quickMinutes = -1;
+
+            Strings.IsEnglish = startEnglish;
+
+            CleanForm form = new CleanForm();
+            if (quickMinutes > 0)
+            {
+                form.QuickStartMinutes = quickMinutes;
+            }
+            else if (quickMinutes == -1)
+            {
+                MessageBox.Show(Strings.MsgCleanUsage, Strings.CleanTitle,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             Application.Run(form);
         }
