@@ -2,6 +2,8 @@
 
 一个 Windows 小工具：设定多少分钟后自动关机，到点由系统自己执行。
 
+**定时关机 · 自动关机 · 倒计时关机 · 定时关电脑 · Windows 关机定时器**
+
 | 深色模式 | 浅色模式 |
 | --- | --- |
 | ![深色](assets/screenshot_dark.png) | ![浅色](assets/screenshot_light.png) |
