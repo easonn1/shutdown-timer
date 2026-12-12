@@ -75,19 +75,23 @@
 ```powershell
 $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 
-# UI 版
+# UI 版（/win32icon 把图标嵌入 exe，资源管理器才会显示图标）
 & $csc /nologo /target:winexe /optimize+ /utf8output `
   /out:"定时关机.exe" `
+  /win32icon:"assets\app.ico" `
   /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
   "src\定时关机UI版.cs"
 
-# 纯净版（指定独立入口）
+# 纯净版（指定独立入口 + 时钟图标）
 & $csc /nologo /target:winexe /optimize+ /utf8output `
   /main:ShutdownTimerClean.CleanProgram `
   /out:"定时关机纯净版.exe" `
+  /win32icon:"assets\clock.ico" `
   /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
   "src\定时关机UI版.cs" "src\纯净版入口.cs"
 ```
+
+> 说明：`/win32icon` 缺了的话，窗口内仍会从 `assets` 加载图标，但 exe 文件本身在资源管理器里会显示成默认图标。
 
 ## 重新生成素材
 
