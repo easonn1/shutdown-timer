@@ -326,6 +326,29 @@ namespace ShutdownTimerUi
 
     internal static class ShutdownRunner
     {
+        public static string ResolveAssetDirectory()
+        {
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] candidates = new string[]
+            {
+                Path.Combine(baseDirectory, "assets"),
+                Path.Combine(baseDirectory, "..", "assets"),
+                Path.Combine(baseDirectory, "..", "..", "assets")
+            };
+            foreach (string candidate in candidates)
+            {
+                try
+                {
+                    if (File.Exists(Path.Combine(candidate, "logo_dark_128.png")))
+                    {
+                        return Path.GetFullPath(candidate);
+                    }
+                }
+                catch { }
+            }
+            return Path.Combine(baseDirectory, "assets");
+        }
+
         public static string Run(string arguments, out int exitCode)
         {
             exitCode = -1;
@@ -416,7 +439,7 @@ namespace ShutdownTimerUi
 
         public MainForm()
         {
-            assetDirectory = ResolveAssetDirectory();
+            assetDirectory = ShutdownRunner.ResolveAssetDirectory();
             theme = Theme.Dark();
 
             Text = Strings.AppTitle;
@@ -444,29 +467,6 @@ namespace ShutdownTimerUi
             BuildTray();
 
             ApplyTheme();
-        }
-
-        private static string ResolveAssetDirectory()
-        {
-            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-            string[] candidates = new string[]
-            {
-                Path.Combine(baseDirectory, "assets"),
-                Path.Combine(baseDirectory, "..", "assets"),
-                Path.Combine(baseDirectory, "..", "..", "assets")
-            };
-            foreach (string candidate in candidates)
-            {
-                try
-                {
-                    if (File.Exists(Path.Combine(candidate, "logo_dark_128.png")))
-                    {
-                        return Path.GetFullPath(candidate);
-                    }
-                }
-                catch { }
-            }
-            return Path.Combine(baseDirectory, "assets");
         }
 
         private void BuildLayout()
@@ -1014,6 +1014,8 @@ namespace ShutdownTimerUi
         private readonly Label lblUnit;
         private readonly Label lblMinute;
         private readonly Button btnLang;
+        private readonly Button btnTheme;
+        private readonly LogoBox logo;
         private readonly Button[] presets;
         private readonly Timer timer;
         private readonly NotifyIcon tray;
@@ -1022,23 +1024,25 @@ namespace ShutdownTimerUi
         private bool scheduled;
         private bool expired;
         private bool forceApplied;
+        private Theme theme;
 
         public int QuickStartMinutes;
+        public bool StartLight;
 
         public CleanForm()
         {
+            theme = Theme.Dark();
             Text = Strings.CleanTitle;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = true;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(410, 330);
-            BackColor = Color.White;
+            ClientSize = new Size(410, 356);
             Font = new Font("Microsoft YaHei", 9F, FontStyle.Regular, GraphicsUnit.Point);
 
             try
             {
-                string iconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets", "app.ico");
+                string iconPath = Path.Combine(ShutdownRunner.ResolveAssetDirectory(), "clock.ico");
                 if (File.Exists(iconPath)) Icon = new Icon(iconPath);
             }
             catch { }
@@ -1046,20 +1050,24 @@ namespace ShutdownTimerUi
             lblTitle = new Label();
             lblTitle.Text = Strings.AppTitle;
             lblTitle.Font = new Font("Microsoft YaHei", 16F, FontStyle.Bold, GraphicsUnit.Point);
-            lblTitle.Location = new Point(20, 16);
-            lblTitle.Size = new Size(290, 34);
+            lblTitle.Location = new Point(70, 14);
+            lblTitle.Size = new Size(200, 30);
             Controls.Add(lblTitle);
+
+            logo = new LogoBox();
+            logo.Location = new Point(20, 14);
+            logo.Size = new Size(40, 40);
+            Controls.Add(logo);
 
             lblTip = new Label();
             lblTip.Text = Strings.CleanTip;
-            lblTip.ForeColor = Color.FromArgb(110, 110, 110);
-            lblTip.Location = new Point(22, 54);
+            lblTip.Location = new Point(22, 66);
             lblTip.Size = new Size(370, 20);
             Controls.Add(lblTip);
 
             lblUnit = new Label();
             lblUnit.Text = Strings.CountdownLabel;
-            lblUnit.Location = new Point(22, 92);
+            lblUnit.Location = new Point(22, 104);
             lblUnit.Size = new Size(76, 24);
             Controls.Add(lblUnit);
 
@@ -1067,14 +1075,14 @@ namespace ShutdownTimerUi
             numMinutes.Minimum = 1;
             numMinutes.Maximum = MainForm.MaxMinutes;
             numMinutes.Value = 30;
-            numMinutes.Location = new Point(104, 88);
+            numMinutes.Location = new Point(104, 100);
             numMinutes.Size = new Size(90, 28);
             numMinutes.TextAlign = HorizontalAlignment.Center;
             Controls.Add(numMinutes);
 
             lblMinute = new Label();
             lblMinute.Text = Strings.MinutesLater;
-            lblMinute.Location = new Point(202, 92);
+            lblMinute.Location = new Point(202, 104);
             lblMinute.Size = new Size(90, 24);
             Controls.Add(lblMinute);
 
@@ -1085,24 +1093,35 @@ namespace ShutdownTimerUi
             {
                 Button preset = new Button();
                 preset.Text = presetTexts[i];
-                preset.Location = new Point(20 + i * 93, 128);
+                preset.Location = new Point(20 + i * 93, 140);
                 preset.Size = new Size(85, 32);
-                preset.FlatStyle = FlatStyle.System;
+                preset.FlatStyle = FlatStyle.Flat;
+                preset.Cursor = Cursors.Hand;
                 int minutes = presets[i];
                 preset.Click += delegate { StartSchedule(minutes, chkForce.Checked); };
                 this.presets[i] = preset;
                 Controls.Add(preset);
             }
 
+            btnTheme = new Button();
+            btnTheme.Text = Strings.ThemeToLight;
+            btnTheme.Location = new Point(250, 18);
+            btnTheme.Size = new Size(66, 30);
+            btnTheme.FlatStyle = FlatStyle.Flat;
+            btnTheme.Cursor = Cursors.Hand;
+            btnTheme.Click += delegate
+            {
+                theme = theme.IsDark ? Theme.Light() : Theme.Dark();
+                ApplyTheme();
+            };
+            Controls.Add(btnTheme);
+
             btnLang = new Button();
             btnLang.Text = Strings.LangButton;
             btnLang.Location = new Point(322, 18);
             btnLang.Size = new Size(68, 30);
             btnLang.FlatStyle = FlatStyle.Flat;
-            btnLang.FlatAppearance.BorderColor = Color.FromArgb(200, 204, 214);
             btnLang.FlatAppearance.BorderSize = 1;
-            btnLang.BackColor = Color.White;
-            btnLang.ForeColor = Color.FromArgb(55, 60, 75);
             btnLang.Cursor = Cursors.Hand;
             btnLang.Click += delegate
             {
@@ -1113,40 +1132,40 @@ namespace ShutdownTimerUi
 
             chkForce = new CheckBox();
             chkForce.Text = Strings.ForceClose;
-            chkForce.Location = new Point(20, 172);
+            chkForce.Location = new Point(20, 186);
             chkForce.Size = new Size(370, 24);
+            chkForce.FlatStyle = FlatStyle.Flat;
             Controls.Add(chkForce);
 
             btnStart = new Button();
             btnStart.Text = Strings.Start;
-            btnStart.Location = new Point(20, 206);
+            btnStart.Location = new Point(20, 220);
             btnStart.Size = new Size(178, 44);
             btnStart.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point);
-            btnStart.BackColor = Color.FromArgb(0, 122, 204);
-            btnStart.ForeColor = Color.White;
             btnStart.FlatStyle = FlatStyle.Flat;
             btnStart.FlatAppearance.BorderSize = 0;
+            btnStart.Cursor = Cursors.Hand;
             btnStart.Click += delegate { StartSchedule((int)numMinutes.Value, chkForce.Checked); };
             Controls.Add(btnStart);
 
             btnCancel = new Button();
             btnCancel.Text = Strings.Cancel;
-            btnCancel.Location = new Point(212, 206);
+            btnCancel.Location = new Point(212, 220);
             btnCancel.Size = new Size(178, 44);
-            btnCancel.FlatStyle = FlatStyle.System;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Cursor = Cursors.Hand;
             btnCancel.Click += delegate { CancelSchedule(false); };
             Controls.Add(btnCancel);
 
             lblStatus = new Label();
-            lblStatus.Location = new Point(22, 262);
+            lblStatus.Location = new Point(22, 280);
             lblStatus.Size = new Size(370, 20);
             Controls.Add(lblStatus);
 
             lblCountdown = new Label();
-            lblCountdown.Location = new Point(22, 284);
+            lblCountdown.Location = new Point(22, 304);
             lblCountdown.Size = new Size(370, 32);
             lblCountdown.Font = new Font("Microsoft YaHei", 15F, FontStyle.Bold, GraphicsUnit.Point);
-            lblCountdown.ForeColor = Color.FromArgb(0, 122, 204);
             Controls.Add(lblCountdown);
 
             AcceptButton = btnStart;
@@ -1203,7 +1222,84 @@ namespace ShutdownTimerUi
             });
             tray.ContextMenuStrip = menu;
 
+            ApplyTheme();
             UpdateUi();
+        }
+
+        private void ApplyTheme()
+        {
+            BackColor = theme.Back;
+            ForeColor = theme.Fore;
+
+            lblTitle.ForeColor = theme.Fore;
+            lblTip.ForeColor = theme.Sub;
+            lblUnit.ForeColor = theme.Sub;
+            lblMinute.ForeColor = theme.Sub;
+
+            numMinutes.BackColor = theme.InputBack;
+            numMinutes.ForeColor = theme.InputFore;
+
+            chkForce.ForeColor = theme.Fore;
+
+            foreach (Button preset in presets)
+            {
+                preset.BackColor = theme.ButtonBack;
+                preset.ForeColor = theme.ButtonFore;
+                preset.FlatAppearance.BorderColor = theme.Line;
+                preset.FlatAppearance.BorderSize = 1;
+                preset.FlatAppearance.MouseOverBackColor = theme.IsDark
+                    ? Color.FromArgb(52, 57, 78) : Color.FromArgb(238, 241, 249);
+            }
+
+            btnStart.BackColor = theme.Accent;
+            btnStart.ForeColor = theme.AccentFore;
+            btnStart.FlatAppearance.BorderSize = 0;
+            btnStart.FlatAppearance.MouseOverBackColor = theme.IsDark
+                ? Color.FromArgb(96, 146, 255) : Color.FromArgb(59, 120, 246);
+
+            btnCancel.BackColor = theme.ButtonBack;
+            btnCancel.ForeColor = theme.ButtonFore;
+            btnCancel.FlatAppearance.BorderColor = theme.Line;
+            btnCancel.FlatAppearance.BorderSize = 1;
+            btnCancel.FlatAppearance.MouseOverBackColor = theme.IsDark
+                ? Color.FromArgb(52, 57, 78) : Color.FromArgb(238, 241, 249);
+
+            btnTheme.BackColor = theme.ButtonBack;
+            btnTheme.ForeColor = theme.ButtonFore;
+            btnTheme.FlatAppearance.BorderColor = theme.Line;
+            btnTheme.FlatAppearance.BorderSize = 1;
+            btnTheme.FlatAppearance.MouseOverBackColor = theme.IsDark
+                ? Color.FromArgb(52, 57, 78) : Color.FromArgb(238, 241, 249);
+            btnTheme.Text = theme.IsDark ? Strings.ThemeToLight : Strings.ThemeToDark;
+
+            btnLang.BackColor = theme.ButtonBack;
+            btnLang.ForeColor = theme.ButtonFore;
+            btnLang.FlatAppearance.BorderColor = theme.Line;
+            btnLang.FlatAppearance.BorderSize = 1;
+            btnLang.FlatAppearance.MouseOverBackColor = theme.IsDark
+                ? Color.FromArgb(52, 57, 78) : Color.FromArgb(238, 241, 249);
+            btnLang.Text = Strings.LangButton;
+
+            lblCountdown.ForeColor = theme.Accent;
+
+            LoadClockLogo();
+            UpdateUi();
+        }
+
+        private void LoadClockLogo()
+        {
+            string directory = ShutdownRunner.ResolveAssetDirectory();
+            string path = Path.Combine(directory, "clock_128.png");
+            if (!File.Exists(path)) path = Path.Combine(directory, "clock_64.png");
+            if (!File.Exists(path)) return;
+            try
+            {
+                using (Image source = Image.FromFile(path))
+                {
+                    logo.SetImage(new Bitmap(source, new Size(logo.Width * 2, logo.Height * 2)));
+                }
+            }
+            catch { }
         }
 
         private void ApplyLanguage()
@@ -1248,6 +1344,11 @@ namespace ShutdownTimerUi
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
+            if (StartLight)
+            {
+                theme = Theme.Light();
+                ApplyTheme();
+            }
             ApplyLanguage();
             UpdateUi();
             timer.Start();
@@ -1314,21 +1415,21 @@ namespace ShutdownTimerUi
                 lblStatus.Text = string.Format(Strings.SetSuccess,
                     targetTime.ToString("HH:mm:ss"),
                     forceApplied ? Strings.StatusRunningForce : Strings.StatusRunningGraceful);
-                lblStatus.ForeColor = Color.FromArgb(0, 120, 60);
+                lblStatus.ForeColor = theme.Ok;
                 tray.Text = Strings.AppTitle + " - " + lblCountdown.Text;
             }
             else if (expired)
             {
                 lblCountdown.Text = string.Format(Strings.Remaining, 0, 0, 0);
                 lblStatus.Text = Strings.StatusExpired;
-                lblStatus.ForeColor = Color.FromArgb(200, 120, 0);
+                lblStatus.ForeColor = theme.Warn;
                 tray.Text = Strings.AppTitle;
             }
             else
             {
                 lblCountdown.Text = "";
                 lblStatus.Text = Strings.StatusIdle;
-                lblStatus.ForeColor = Color.FromArgb(110, 110, 110);
+                lblStatus.ForeColor = theme.Sub;
                 tray.Text = Strings.AppTitle;
             }
         }

@@ -15,6 +15,7 @@ namespace ShutdownTimerClean
 
             int quickMinutes = 0;
             bool startEnglish = false;
+            bool startLight = false;
             bool badArgument = false;
 
             if (args != null)
@@ -29,6 +30,11 @@ namespace ShutdownTimerClean
                         || string.Equals(token, "--english", StringComparison.OrdinalIgnoreCase))
                     {
                         startEnglish = true;
+                    }
+                    else if (string.Equals(token, "--light", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(token, "/light", StringComparison.OrdinalIgnoreCase))
+                    {
+                        startLight = true;
                     }
                     else
                     {
@@ -50,6 +56,7 @@ namespace ShutdownTimerClean
             Strings.IsEnglish = startEnglish;
 
             CleanForm form = new CleanForm();
+            form.StartLight = startLight;
             if (quickMinutes > 0)
             {
                 form.QuickStartMinutes = quickMinutes;
