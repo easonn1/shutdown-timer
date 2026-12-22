@@ -10,8 +10,8 @@ Windows 10/11 自带所需的 .NET Framework 4.8。下载 EXE 后双击即可运
 
 | 版本 | 设置方式 | 单文件下载 | 含素材的压缩包 |
 | --- | --- | --- | --- |
-| UI 版 | 小时和分钟，6 个快捷按钮 | [ShutdownTimer.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer.exe) | [UI 版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer_v1.0.0_UI.zip) |
-| 纯净版 | 只输入分钟，4 个快捷按钮 | [ShutdownTimer-Clean.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer-Clean.exe) | [纯净版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer_v1.0.0_Clean.zip) |
+| UI 版 | 小时和分钟，6 个快捷按钮 | [ShutdownTimer.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer.exe) | [UI 版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_UI.zip) |
+| 纯净版 | 只输入分钟，4 个快捷按钮 | [ShutdownTimer-Clean.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer-Clean.exe) | [纯净版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_Clean.zip) |
 
 ## 界面预览
 
@@ -19,6 +19,12 @@ Windows 10/11 自带所需的 .NET Framework 4.8。下载 EXE 后双击即可运
 | --- | --- | --- |
 | UI 版 | ![UI 版深色界面](assets/screenshot_dark.png) | ![UI 版浅色界面](assets/screenshot_light.png) |
 | 纯净版 | ![纯净版深色界面](assets/screenshot_clean_dark.png) | ![纯净版浅色界面](assets/screenshot_clean_light.png) |
+
+两个版本都支持即时切换语言。点击右上角的 **EN** 切换到英文，点击 **中文** 切回中文。旁边的按钮用来切换深浅主题。
+
+| UI 版英文界面 | 纯净版英文界面 |
+| --- | --- |
+| ![UI 版英文界面](assets/screenshot_dark_en.png) | ![纯净版英文界面](assets/screenshot_clean_dark_en.png) |
 
 ## 功能
 

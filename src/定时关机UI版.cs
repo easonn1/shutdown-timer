@@ -159,6 +159,7 @@ namespace ShutdownTimerUi
             if (cleanMode)
             {
                 CleanForm clean = new CleanForm();
+                clean.StartLight = startLight;
                 if (quickMinutes > 0) clean.QuickStartMinutes = quickMinutes;
                 Application.Run(clean);
                 return;
@@ -1051,7 +1052,7 @@ namespace ShutdownTimerUi
             lblTitle.Text = Strings.AppTitle;
             lblTitle.Font = new Font("Microsoft YaHei", 16F, FontStyle.Bold, GraphicsUnit.Point);
             lblTitle.Location = new Point(70, 14);
-            lblTitle.Size = new Size(200, 30);
+            lblTitle.Size = new Size(202, 30);
             Controls.Add(lblTitle);
 
             logo = new LogoBox();
@@ -1105,8 +1106,8 @@ namespace ShutdownTimerUi
 
             btnTheme = new Button();
             btnTheme.Text = Strings.ThemeToLight;
-            btnTheme.Location = new Point(250, 18);
-            btnTheme.Size = new Size(66, 30);
+            btnTheme.Location = new Point(278, 18);
+            btnTheme.Size = new Size(53, 30);
             btnTheme.FlatStyle = FlatStyle.Flat;
             btnTheme.Cursor = Cursors.Hand;
             btnTheme.Click += delegate
@@ -1118,8 +1119,8 @@ namespace ShutdownTimerUi
 
             btnLang = new Button();
             btnLang.Text = Strings.LangButton;
-            btnLang.Location = new Point(322, 18);
-            btnLang.Size = new Size(68, 30);
+            btnLang.Location = new Point(337, 18);
+            btnLang.Size = new Size(53, 30);
             btnLang.FlatStyle = FlatStyle.Flat;
             btnLang.FlatAppearance.BorderSize = 1;
             btnLang.Cursor = Cursors.Hand;
@@ -1312,6 +1313,7 @@ namespace ShutdownTimerUi
             chkForce.Text = Strings.ForceClose;
             btnStart.Text = Strings.Start;
             btnCancel.Text = Strings.Cancel;
+            btnTheme.Text = theme.IsDark ? Strings.ThemeToLight : Strings.ThemeToDark;
             btnLang.Text = Strings.LangButton;
 
             string[] presetTexts = Strings.CleanPresetTexts;
