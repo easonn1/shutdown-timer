@@ -48,15 +48,36 @@ class HeaderTest
                 var title = (Label)type.GetField("lblTitle", flags).GetValue(form);
                 var theme = (Button)type.GetField("btnTheme", flags).GetValue(form);
                 var lang = (Button)type.GetField("btnLang", flags).GetValue(form);
+                var logo = (Control)type.GetField("logo", flags).GetValue(form);
+                var tray = (NotifyIcon)type.GetField("tray", flags).GetValue(form);
+                var start = (Button)type.GetField("btnStart", flags).GetValue(form);
+                var nightIcon = form.Icon;
                 for (int i = 0; i < 4; ++i)
                 {
                     Application.DoEvents();
                     bool en = i == 1 || i == 2;
+                    var items = tray.ContextMenuStrip.Items;
+                    if (items[items.Count - 1].Text != (en ? "Exit" : "退出")) ++errors;
                     string target = i < 2 ? (en ? "Light" : "浅色") : (en ? "Dark" : "深色");
                     Console.WriteLine("{0} {1} {2} {3} title={4} theme={5} preferred={6}", type.Name, title.Text, theme.Text, lang.Text, title.Bounds, theme.Bounds, title.PreferredWidth);
                     if (title.Bounds.IntersectsWith(theme.Bounds) || theme.Bounds.IntersectsWith(lang.Bounds)
                         || title.PreferredWidth > title.Width || title.Text != (en ? "Shutdown Timer" : "定时关机")
                         || lang.Text != (en ? "中文" : "EN") || theme.Text != target) ++errors;
+                    using (var bitmap = new Bitmap(logo.Width, logo.Height))
+                    {
+                        logo.DrawToBitmap(bitmap, logo.ClientRectangle);
+                        int ink = 0;
+                        for (int y = 0; y < bitmap.Height; ++y)
+                            for (int x = 0; x < bitmap.Width; ++x)
+                            {
+                                Color pixel = bitmap.GetPixel(x, y);
+                                if (pixel.B > pixel.R + 30) ++ink;
+                            }
+                        if (ink < bitmap.Width || tray.Icon != form.Icon || (i >= 2 && form.Icon == nightIcon)
+                            || start.BackColor.B <= start.BackColor.R
+                            || (i < 2) != (start.BackColor.GetBrightness() > 0.5f))
+                            ++errors;
+                    }
                     if (i % 2 == 0) lang.PerformClick();
                     else theme.PerformClick();
                 }

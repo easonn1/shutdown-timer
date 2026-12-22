@@ -2,122 +2,77 @@
 
 **简体中文** · [English](./README.en.md#shutdown-timer)
 
-设定倒计时，Windows 会在时间到达时自动关机。你可以在窗口查看剩余时间，也可以从窗口或系统托盘取消计划。
+在 Windows 或 Linux 上安排倒计时关机。可在窗口中查看剩余时间，也可以直接从终端设置或取消计划。
 
-## 下载即用
+## 下载 v1.0.2
 
-Windows 10/11 自带所需的 .NET Framework 4.8。下载 EXE 后双击即可运行。要显示截图中的完整图标和徽标，请下载 ZIP 并解压，保留同目录下的 `assets` 文件夹。
+| 平台 | 版本 | 下载 |
+| --- | --- | --- |
+| Windows | UI 版 · 小时和分钟，6 个快捷按钮 | [单文件 EXE](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.2/ShutdownTimer.exe) · [ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.2/ShutdownTimer_v1.0.2_UI.zip) |
+| Windows | 纯净版 · 分钟输入，4 个快捷按钮 | [单文件 EXE](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.2/ShutdownTimer-Clean.exe) · [ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.2/ShutdownTimer_v1.0.2_Clean.zip) |
+| Windows | 独立 CLI · 不打开窗口 | [ShutdownTimer-CLI.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.2/ShutdownTimer-CLI.exe) |
+| Linux | 图形界面和 CLI 共用一个 Python 入口 | [下载 tar.gz](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.2/ShutdownTimer-v1.0.2-linux.tar.gz) |
 
-| 版本 | 设置方式 | 单文件下载 | 含素材的压缩包 |
-| --- | --- | --- | --- |
-| UI 版 | 小时和分钟，6 个快捷按钮 | [ShutdownTimer.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer.exe) | [UI 版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_UI.zip) |
-| 纯净版 | 只输入分钟，4 个快捷按钮 | [ShutdownTimer-Clean.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer-Clean.exe) | [纯净版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_Clean.zip) |
+Windows 10/11 需要 .NET Framework 4.8。两个图形版都内置了大雪 1zzz 深浅两套图标，不需要额外素材。右上角 **EN** 和 **中文** 可切换语言，旁边的按钮切换主题。
+
+**先保存工作。** [Windows 延时关机会强制关闭应用](https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/shutdown)。计划由系统执行，关闭窗口不会自动取消。取消命令作用于系统当前的关机计划，可能影响其他程序设置的计划。
 
 ## 界面预览
 
-两个版本都能即时切换语言。点击程序右上角的 **EN** 切换到英文，点击 **中文** 切回中文。旁边的按钮用来切换深浅主题。
-
-| 版本 | 深色模式 | 浅色模式 |
+| 版本 | 深色 | 浅色 |
 | --- | --- | --- |
-| UI 版 | ![UI 版深色界面](assets/screenshot_dark.png) | ![UI 版浅色界面](assets/screenshot_light.png) |
-| 纯净版 | ![纯净版深色界面](assets/screenshot_clean_dark.png) | ![纯净版浅色界面](assets/screenshot_clean_light.png) |
+| Windows UI 版 | ![Windows UI 版 dark](assets/screenshot_dark.png) | ![Windows UI 版 light](assets/screenshot_light.png) |
+| Windows 纯净版 | ![Windows 纯净版 dark](assets/screenshot_clean_dark.png) | ![Windows 纯净版 light](assets/screenshot_clean_light.png) |
+| Linux | ![Linux dark](assets/screenshot_linux_dark.png) | ![Linux light](assets/screenshot_linux_light.png) |
 
-## 功能
+## Windows 用法
 
-- **小时 + 分钟** 组合设置，也可以直接点快捷按钮（15 分 / 30 分 / 1 小时 / 2 小时 / 3 小时 / 6 小时）
-- **深色 / 浅色** 两种主题，右上角按钮或托盘菜单随时切换
-- **中文 / English** 两种语言，右上角按钮或托盘菜单即时切换，无需重启
-- 纯净版同样支持 **深色 / 浅色** 与 **中文 / English**，右上角按钮切换
-- 倒计时实时显示，关闭窗口可保留计划并最小化到托盘
-- 取消定时：按钮或托盘右键菜单
-- 支持命令行参数，方便做快捷方式或脚本调用
+UI 版和纯净版点击快捷按钮会立即安排关机。运行中可在窗口或托盘取消。图形版兼容原来的分钟数参数，传入分钟数后会设置计划并缩到托盘。`--clean` 仅用于从 UI 版打开纯净界面。
 
-## 命令行用法（CLI）
-
-在下载目录打开 PowerShell。以下示例使用单文件下载名。使用 ZIP 或仓库中的程序时，请将文件名换成 `定时关机.exe` 或 `定时关机纯净版.exe`。
+在下载目录打开 PowerShell。以下命令只打开界面或预览命令，不设置计划。ZIP 和仓库中的程序名分别是 `定时关机.exe`、`定时关机纯净版.exe`。
 
 ```powershell
-# 打开界面，不设置关机计划
-.\ShutdownTimer.exe --light
-.\ShutdownTimer-Clean.exe --en
 .\ShutdownTimer.exe --clean --light
+.\ShutdownTimer-Clean.exe --en
+.\ShutdownTimer-CLI.exe --dry-run 30
+.\ShutdownTimer-CLI.exe --dry-run --cancel
 ```
 
-**下列命令会实际安排关机。** 运行前请保存工作，任选一条执行。可在窗口或托盘菜单中取消计划。
+## Linux 用法
 
-```powershell
-# UI 版，30 分钟后关机
-.\ShutdownTimer.exe 30
+需要 Python 3.9+ 和提供 `shutdown` 的 systemd 系统。桌面版还需要图形会话和 Tk，Ubuntu 可用 `sudo apt install python3-tk` 安装。CLI 无需桌面。关机权限由系统控制，程序不会自行提权。
 
-# 纯净版，60 分钟后关机
-.\ShutdownTimer-Clean.exe 60
+```bash
+tar -xzf ShutdownTimer-v1.0.2-linux.tar.gz
+cd ShutdownTimer
+python3 linux/timer.py
+python3 linux/timer.py --light --en
+python3 linux/timer.py --dry-run 30
 ```
 
-**参数一览**
+Linux 快捷按钮只填入分钟数，点击“开始定时关机”才会提交。窗口只追踪本次设置的计划。WSL 里的 Linux 命令不控制 Windows 主机。要关闭 Windows，请使用 Windows 版。
 
-| 参数 | 作用 |
-| --- | --- |
-| `--clean` | 使用纯净版界面 |
-| `--light` | 以浅色主题启动 |
-| `--en` | 以英文界面启动 |
-| `分钟数` | 直接设定 N 分钟后关机并缩到托盘 |
+## 实际设置与取消
 
-`--clean` 仅适用于 UI 版。两个版本都支持 `--light`、`--en` 和分钟数，可组合使用。
+**下面的命令会更改系统关机计划。** 根据需要单独执行一条。分钟数为 1 至 5256000 的整数。`--en` 切换英文，`--dry-run` 仅适用于独立 CLI 和 Linux 命令行。
 
-## 实现说明
+| 操作 | Windows PowerShell | Linux |
+| --- | --- | --- |
+| 30 分钟后关机 | `.\ShutdownTimer-CLI.exe 30` | `python3 linux/timer.py 30` |
+| 取消关机 | `.\ShutdownTimer-CLI.exe --cancel` | `python3 linux/timer.py --cancel` |
 
-- 定时由 Windows 自带的 `shutdown.exe /s /t <秒>` 完成，**程序关闭后计划依然有效**。
-- 取消用 `shutdown.exe /a`。
-- 倒计时由系统持有，不是靠程序自己计时，所以不会因为程序被关掉而失效。
-- 不联网、不收集任何数据。
+CLI 退出码为 0 表示命令成功，1 表示系统执行失败，2 表示参数错误。Windows 调用系统目录中的 `shutdown.exe`，Linux 调用 `shutdown -P +分钟数` 或 `shutdown -c`。
 
-## 从源码编译
+## 构建和测试
 
-用 Windows 自带的 C# 编译器即可，无需安装 Visual Studio：
-
-```powershell
-$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-
-# UI 版（/win32icon 把图标嵌入 exe，资源管理器才会显示图标）
-& $csc /nologo /target:winexe /optimize+ /utf8output `
-  /out:"定时关机.exe" `
-  /win32icon:"assets\app.ico" `
-  /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
-  "src\定时关机UI版.cs"
-
-# 纯净版（指定独立入口 + 时钟图标）
-& $csc /nologo /target:winexe /optimize+ /utf8output `
-  /main:ShutdownTimerClean.CleanProgram `
-  /out:"定时关机纯净版.exe" `
-  /win32icon:"assets\clock.ico" `
-  /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
-  "src\定时关机UI版.cs" "src\纯净版入口.cs"
-```
-
-> 说明：`/win32icon` 缺了的话，窗口内仍会从 `assets` 加载图标，但 exe 文件本身在资源管理器里会显示成默认图标。
+在 Windows 仓库根目录运行 `.\build.ps1` 编译三个 EXE，再运行 `.\tests\cli.ps1` 测试命令行。Linux 无需编译，在桌面环境中运行 `python3 -B tests/test_linux.py`。测试使用模拟调用或预览模式。
 
 ## 重新生成素材
 
 `assets/` 里的圆形 logo 和多帧图标由 `tools/生成素材.cs` 生成（把方形底色源图裁成圆形透明背景）：
 
 ```powershell
-& $csc /nologo /target:exe /out:"生成素材.exe" /r:System.dll /r:System.Drawing.dll "tools\生成素材.cs"
-& ".\生成素材.exe" black.png white.jpg assets
+$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+& $csc /nologo /codepage:65001 /target:exe /out:"生成素材.exe" /r:System.dll /r:System.Drawing.dll "tools\生成素材.cs"
+& ".\生成素材.exe" assets/brand-dark.png assets/brand-light.png assets
 ```
-
-## 目录结构
-
-```
-├── 定时关机.exe            UI 版成品
-├── 定时关机纯净版.exe      纯净版成品
-├── src/
-│   ├── 定时关机UI版.cs     主程序（含 UI 版与纯净版两个窗体）
-│   └── 纯净版入口.cs       纯净版独立入口
-├── assets/                 logo、图标、截图
-└── tools/生成素材.cs       素材生成器
-```
-
-## 注意事项
-
-- **强制关闭未保存的程序**：勾选后到点直接关，不提示保存；不勾选时，未保存的程序会弹出保存提示，可能卡住关机。
-- 取消**其它程序**设置的关机计划需要以管理员身份运行；自己设定的计划不需要。

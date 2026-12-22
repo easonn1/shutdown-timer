@@ -162,7 +162,12 @@ internal static class AssetBuilder
             WriteIcon(Path.Combine(outputDirectory, "app.ico"),
                 new int[] { 16, 24, 32, 48, 64, 128, 256 }, master);
         }
-        Console.WriteLine("已生成 app.ico（7 帧）");
+        using (Bitmap master = MakeRound(lightSource, 256, true))
+        {
+            WriteIcon(Path.Combine(outputDirectory, "day.ico"),
+                new int[] { 16, 24, 32, 48, 64, 128, 256 }, master);
+        }
+        Console.WriteLine("已生成 app.ico 和 day.ico（7 帧）");
 
         return 0;
     }

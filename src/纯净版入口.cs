@@ -40,7 +40,7 @@ namespace ShutdownTimerClean
                     {
                         int m;
                         if (int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out m)
-                            && m >= 1 && m <= MainForm.MaxMinutes)
+                            && quickMinutes == 0 && m >= 1 && m <= MainForm.MaxMinutes)
                         {
                             quickMinutes = m;
                         }
