@@ -4,18 +4,21 @@
 
 **定时关机 · 自动关机 · 倒计时关机 · 定时关电脑 · Windows 关机定时器**
 
-| 深色模式 | 浅色模式 |
-| --- | --- |
-| ![深色](assets/screenshot_dark.png) | ![浅色](assets/screenshot_light.png) |
-
 ## 下载即用
 
-两个 exe 都在仓库根目录，**免安装、无依赖**，双击即可运行（Windows 10/11 自带 .NET Framework 4.8）。
+Windows 10/11 自带所需的 .NET Framework 4.8。下载 EXE 后双击即可运行。要显示截图中的完整图标和徽标，请下载 ZIP 并解压，保留同目录下的 `assets` 文件夹。
 
-| 文件 | 说明 |
-| --- | --- |
-| `定时关机.exe` | UI 版，深色/浅色双主题，带 logo、小时+分钟输入、6 个快捷按钮 |
-| `定时关机纯净版.exe` | 纯净版，经典界面，分钟输入 + 4 个快捷按钮，同样支持深色/浅色与中英文 |
+| 版本 | 设置方式 | 单文件下载 | 含素材的压缩包 |
+| --- | --- | --- | --- |
+| UI 版 | 小时和分钟，6 个快捷按钮 | [ShutdownTimer.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer.exe) | [UI 版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer_v1.0.0_UI.zip) |
+| 纯净版 | 只输入分钟，4 个快捷按钮 | [ShutdownTimer-Clean.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer-Clean.exe) | [纯净版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.0/ShutdownTimer_v1.0.0_Clean.zip) |
+
+## 界面预览
+
+| 版本 | 深色模式 | 浅色模式 |
+| --- | --- | --- |
+| UI 版 | ![UI 版深色界面](assets/screenshot_dark.png) | ![UI 版浅色界面](assets/screenshot_light.png) |
+| 纯净版 | ![纯净版深色界面](assets/screenshot_clean_dark.png) | ![纯净版浅色界面](assets/screenshot_clean_light.png) |
 
 ## 功能
 
@@ -27,27 +30,25 @@
 - 取消定时：按钮或托盘右键菜单
 - 支持命令行参数，方便做快捷方式或脚本调用
 
-## 命令行用法
+## 命令行用法（CLI）
+
+在下载目录打开 PowerShell。以下示例使用单文件下载名。使用 ZIP 或仓库中的程序时，请将文件名换成 `定时关机.exe` 或 `定时关机纯净版.exe`。
 
 ```powershell
-# UI 版：N 分钟后关机（窗口缩到托盘）
-定时关机.exe 30
+# 打开界面，不设置关机计划
+.\ShutdownTimer.exe --light
+.\ShutdownTimer-Clean.exe --en
+.\ShutdownTimer.exe --clean --light
+```
 
-# UI 版以浅色模式启动
-定时关机.exe --light
+**下列命令会实际安排关机。** 运行前请保存工作，任选一条执行。可在窗口或托盘菜单中取消计划。
 
-# UI 版以英文界面启动
-定时关机.exe --en
+```powershell
+# UI 版，30 分钟后关机
+.\ShutdownTimer.exe 30
 
-# 纯净版：N 分钟后关机
-定时关机纯净版.exe 30
-
-# UI 版 exe 也能跑纯净版界面
-定时关机.exe --clean 30
-
-# 开关可任意组合、任意顺序
-定时关机.exe --en --light 60
-定时关机.exe --clean --en 30
+# 纯净版，60 分钟后关机
+.\ShutdownTimer-Clean.exe 60
 ```
 
 **参数一览**
@@ -59,7 +60,7 @@
 | `--en` | 以英文界面启动 |
 | `分钟数` | 直接设定 N 分钟后关机并缩到托盘 |
 
-以上参数对 **两个 exe 都有效**，可任意组合、任意顺序。
+`--clean` 仅适用于 UI 版。两个版本都支持 `--light`、`--en` 和分钟数，可组合使用。
 
 ## 实现说明
 
