@@ -1,30 +1,41 @@
-# 定时关机
+# 定时关机 · Shutdown Timer
 
-一个 Windows 小工具：设定多少分钟后自动关机，到点由系统自己执行。
+设定倒计时，Windows 会在时间到达时自动关机。你可以在窗口查看剩余时间，也可以从窗口或系统托盘取消计划。
+
+Set a countdown and Windows will shut down your PC when it ends. Check the remaining time in the app. Cancel the shutdown from the app or the system tray.
 
 **定时关机 · 自动关机 · 倒计时关机 · 定时关电脑 · Windows 关机定时器**
 
-## 下载即用
+## 下载即用 · Downloads
 
 Windows 10/11 自带所需的 .NET Framework 4.8。下载 EXE 后双击即可运行。要显示截图中的完整图标和徽标，请下载 ZIP 并解压，保留同目录下的 `assets` 文件夹。
 
-| 版本 | 设置方式 | 单文件下载 | 含素材的压缩包 |
+On Windows 10 or 11, run the EXE directly. For the icons and logos shown below, extract the ZIP and keep the `assets` folder next to the EXE.
+
+| 版本 · Edition | 设置方式 · Timer | 单文件 · EXE | 含素材 · ZIP |
 | --- | --- | --- | --- |
-| UI 版 | 小时和分钟，6 个快捷按钮 | [ShutdownTimer.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer.exe) | [UI 版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_UI.zip) |
-| 纯净版 | 只输入分钟，4 个快捷按钮 | [ShutdownTimer-Clean.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer-Clean.exe) | [纯净版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_Clean.zip) |
+| UI 版 · Standard | 小时和分钟，6 个快捷按钮<br>Hours and minutes, 6 presets | [ShutdownTimer.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer.exe) | [UI 版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_UI.zip) |
+| 纯净版 · Clean | 只输入分钟，4 个快捷按钮<br>Minutes only, 4 presets | [ShutdownTimer-Clean.exe](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer-Clean.exe) | [纯净版 ZIP](https://github.com/easonn1/shutdown-timer/releases/download/v1.0.1/ShutdownTimer_v1.0.1_Clean.zip) |
 
-## 界面预览
+## 界面预览 · Screenshots
 
-| 版本 | 深色模式 | 浅色模式 |
-| --- | --- | --- |
-| UI 版 | ![UI 版深色界面](assets/screenshot_dark.png) | ![UI 版浅色界面](assets/screenshot_light.png) |
-| 纯净版 | ![纯净版深色界面](assets/screenshot_clean_dark.png) | ![纯净版浅色界面](assets/screenshot_clean_light.png) |
+两个版本都能即时切换语言。点击右上角的 **EN** 切换到英文，点击 **中文** 切回中文。左边的按钮用来切换深浅主题。
 
-两个版本都支持即时切换语言。点击右上角的 **EN** 切换到英文，点击 **中文** 切回中文。旁边的按钮用来切换深浅主题。
+In either edition, click **EN** in the top right to switch to English or **中文** to switch back to Chinese. The button beside it switches between light and dark themes.
 
-| UI 版英文界面 | 纯净版英文界面 |
+### UI 版 · Standard
+
+| 中文 | English |
 | --- | --- |
-| ![UI 版英文界面](assets/screenshot_dark_en.png) | ![纯净版英文界面](assets/screenshot_clean_dark_en.png) |
+| ![UI 版中文深色界面](assets/screenshot_dark.png) | ![Standard edition in English, dark theme](assets/screenshot_dark_en.png) |
+| ![UI 版中文浅色界面](assets/screenshot_light.png) | ![Standard edition in English, light theme](assets/screenshot_light_en.png) |
+
+### 纯净版 · Clean
+
+| 中文 | English |
+| --- | --- |
+| ![纯净版中文深色界面](assets/screenshot_clean_dark.png) | ![Clean edition in English, dark theme](assets/screenshot_clean_dark_en.png) |
+| ![纯净版中文浅色界面](assets/screenshot_clean_light.png) | ![Clean edition in English, light theme](assets/screenshot_clean_light_en.png) |
 
 ## 功能
 
